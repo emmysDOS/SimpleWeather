@@ -17,8 +17,12 @@ body{
     margin: 10px;
     margin-bottom: 10px;
 }
+#city-container > h2 {
+    visibility: hidden;
+}
 #city-container {
     background: var(--appleSystemGray6);
+    width: 400px;
     max-width: 400px;
     max-height: 110px;
     padding: 20px;

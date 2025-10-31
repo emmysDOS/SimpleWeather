@@ -1,12 +1,24 @@
-function getWeather() {
-    const apiKey = '106112614484a7f4d69fa4529cb4376b';
-    const city = document.getElementById('city').value;
-
+    let cities = [];
+function getWeatherInput(city) {
+const apiKey = '106112614484a7f4d69fa4529cb4376b';
+    city = document.getElementById('city').value;
     if (!city) {
         alert('Please enter a city');
         return;
     }
 
+
+    cities.push(city);
+
+    let cityBtn0 = document.getElementById('cityBtn0');
+    cityBtn0.textContent = cities[0];
+
+    let cityBtn1 = document.getElementById('cityBtn1');
+    cityBtn1.textContent = cities[1];
+
+    for (let i = 0; i < cities.length; i++) {
+        console.log(i, cities[i]);
+    }
     const currentWeatherUrl = `https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${apiKey}`;
     const forecastUrl = `https://api.openweathermap.org/data/2.5/forecast?q=${city}&appid=${apiKey}`;
 
@@ -29,6 +41,58 @@ function getWeather() {
             console.error('Error fetching hourly forecast data:', error);
             alert('Error fetching hourly forecast data. Please try again.');
         });
+}
+function getWeather(city) {
+    const apiKey = '106112614484a7f4d69fa4529cb4376b';
+    //city = document.getElementById('city').value;
+    if (!city) {
+        alert('Please enter a city');
+        return;
+    }
+
+
+    cities.push(city);
+
+    let cityBtn0 = document.getElementById('cityBtn0');
+    cityBtn0.textContent = cities[0];
+
+    let cityBtn1 = document.getElementById('cityBtn1');
+    cityBtn1.textContent = cities[1];
+
+    for (let i = 0; i < cities.length; i++) {
+        console.log(i, cities[i]);
+    }
+    const currentWeatherUrl = `https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${apiKey}`;
+    const forecastUrl = `https://api.openweathermap.org/data/2.5/forecast?q=${city}&appid=${apiKey}`;
+
+    fetch(currentWeatherUrl)
+        .then(response => response.json())
+        .then(data => {
+            displayWeather(data);
+        })
+        .catch(error => {
+            console.error('Error fetching current weather data:', error);
+            alert('Error fetching current weather data. Please try again.');
+        });
+
+    fetch(forecastUrl)
+        .then(response => response.json())
+        .then(data => {
+            displayHourlyForecast(data.list);
+        })
+        .catch(error => {
+            console.error('Error fetching hourly forecast data:', error);
+            alert('Error fetching hourly forecast data. Please try again.');
+        });
+}
+function getWeather0(city)
+{
+    getWeather("Madrid");
+
+}
+function getWeather1(city)
+{
+    getWeather("Seville");
 }
 
 function displayWeather(data) {
@@ -97,3 +161,5 @@ function showImage() {
     const weatherIcon = document.getElementById('weather-icon');
     weatherIcon.style.display = 'block'; // Make the image visible once it's loaded
 }
+
+
